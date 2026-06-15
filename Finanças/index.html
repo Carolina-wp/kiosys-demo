@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiosys — Login</title>
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+    <link rel="stylesheet" href="./css/login.css">
+</head>
+<body>
+
+<!-- LADO ESQUERDO — branding -->
+<div class="login-left">
+  <div class="left-top">
+    <span class="left-logo">Kio<span>sys</span></span>
+  </div>
+
+  <div class="left-center">
+    <h2>Gerencie suas<br><strong>lojas</strong><br>com clareza.</h2>
+    <p>Acompanhe vendas, despesas e turnos em tempo real, em um só lugar.</p>
+  </div>
+
+  <div class="left-bottom">
+    <div class="stat">
+      <span class="stat-value">100%</span>
+      <span class="stat-label">Online</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value">Real‑time</span>
+      <span class="stat-label">Dados ao vivo</span>
+    </div>
+  </div>
+</div>
+
+<!-- LADO DIREITO — formulário -->
+<div class="login-right">
+  <div class="login-form-wrapper">
+
+    <div class="form-header">
+      <h1>Bem-vindo ao Kiosys</h1>
+      <p>Entre com suas credenciais para continuar</p>
+    </div>
+
+    <form id="loginForm" novalidate>
+      <div class="input-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="seu@email.com" autocomplete="email"/>
+      </div>
+
+      <div class="input-group">
+        <label for="password">Senha</label>
+        <input type="password" id="password" placeholder="••••••••" autocomplete="current-password"/>
+      </div>
+
+      <button type="submit" id="loginBtn">Entrar</button>
+
+      <p id="error" class="error"></p>
+    </form>
+
+    <div class="form-footer">
+      Acesso restrito a usuários autorizados.
+    </div>
+
+  </div>
+</div>
+
+<script type="module" src="./js/auth/loginform.js"></script>
+
+</body>
+</html>

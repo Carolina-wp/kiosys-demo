@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kioys - Admin</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="./css/dashboard.css"/>
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+</head>
+<body>
+
+<header>
+  <div class="logo">kiosys<span>admin</span></div>
+  <div class="header-right">
+    <span class="user-badge" id="userEmail"></span>
+    <button class="logout-btn" id="logoutBtn">Sair</button>
+  </div>
+</header>
+
+<!-- BARRA DE ALERTAS -->
+<div id="alertBar" style="display:none"></div>
+
+<!-- NAVEGAÇÃO POR ABAS -->
+<nav class="tab-nav">
+  <button class="tab-btn active" data-tab="resumo">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+    Resumo
+  </button>
+  <button class="tab-btn" data-tab="status">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    Status
+  </button>
+  <button class="tab-btn" data-tab="registros">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+    Registros
+  </button>
+  <button class="tab-btn" data-tab="cartoes">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+    Cartões
+    <span class="tab-badge" id="cartoesBadge" style="display:none"></span>
+  </button>
+  <button class="tab-btn" data-tab="avisos">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    Avisos
+    <span class="tab-badge" id="tabAvisosBadge" style="display:none"></span>
+  </button>
+  <button class="tab-btn" data-tab="alertas">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    Alertas
+    <span class="tab-badge" id="alertsTabBadge" style="display:none"></span>
+  </button>
+  <button class="tab-btn" data-tab="equipe">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    Equipe
+  </button>
+  <button class="tab-btn" data-tab="configuracoes">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    Configurações
+  </button>
+</nav>
+
+<main>
+
+  <div id="errorBox" style="display:none"></div>
+
+  <!-- BARRA DE FILTROS (compartilhada entre Resumo e Registros) -->
+  <div class="filter-row" id="filterRow">
+    <div class="filter-bar">
+      <button class="active" data-filter="today">Hoje</button>
+      <button data-filter="month">Este mês</button>
+      <button data-filter="all">Tudo</button>
+    </div>
+    <div class="filter-kiosk">
+      <select id="kioskFilter">
+        <option value="">Todos os quiosques</option>
+      </select>
+    </div>
+    <div class="export-btns" id="exportBtns" style="display:none">
+      <button class="export-btn" id="exportExcel" title="Exportar Excel">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10,9 9,9 8,9"/></svg>
+        Excel
+      </button>
+      <button class="export-btn" id="exportPDF" title="Exportar PDF">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>
+        PDF
+      </button>
+    </div>
+  </div>
+
+  <!-- ── ABA: RESUMO ── -->
+  <section id="tab-resumo" class="tab-section active">
+    <div class="tab-header">
+      <h2 class="tab-title">Resumo</h2>
+      <p class="tab-subtitle" id="dateLabel">— hoje</p>
+    </div>
+
+    <div class="cards">
+      <div class="card green">
+        <div class="card-label"><span class="card-dot"></span>Total Vendas</div>
+        <div class="card-value" id="totalSales">—</div>
+      </div>
+      <div class="card blue">
+        <div class="card-label"><span class="card-dot"></span>iFood + Delivery</div>
+        <div class="card-value" id="totalDigital">—</div>
+      </div>
+      <div class="card red">
+        <div class="card-label"><span class="card-dot"></span>Despesas</div>
+        <div class="card-value" id="totalExpenses">—</div>
+      </div>
+      <div class="card orange">
+        <div class="card-label"><span class="card-dot"></span>Saldo Esperado <span style="font-size:10px;font-weight:400;opacity:.7" title="Soma de: abertura + vendas dinheiro − despesas, por turno">(Σ turnos)</span></div>
+        <div class="card-value" id="totalSaldo">—</div>
+      </div>
+      <div class="card purple">
+        <div class="card-label"><span class="card-dot"></span>Sobra / Falta</div>
+        <div class="card-value" id="totalDiff">—</div>
+      </div>
+      <div class="card neutral">
+        <div class="card-label"><span class="card-dot"></span>Turnos</div>
+        <div class="card-value" id="totalCount">—</div>
+      </div>
+    </div>
+
+    <div class="chart-box">
+      <div class="chart-title">Evolução de vendas</div>
+      <canvas id="salesChart" height="90"></canvas>
+    </div>
+  </section>
+
+  <!-- ── ABA: STATUS ── -->
+  <section id="tab-status" class="tab-section">
+    <div class="tab-header">
+      <h2 class="tab-title">Status do dia</h2>
+      <p class="tab-subtitle" id="statusDate">—</p>
+    </div>
+    <div class="status-grid" id="statusGrid">
+      <p class="loading"><span class="spinner"></span> carregando...</p>
+    </div>
+  </section>
+
+  <!-- ── ABA: REGISTROS ── -->
+  <!-- ── ABA: REGISTROS (nova versão) ── -->
+<section id="tab-registros" class="tab-section">
+  <div class="tab-header">
+    <h2 class="tab-title">Registros</h2>
+    <div class="tab-header-actions">
+      <span class="badge" id="countBadge">0 registros</span>
+      <button class="filter-toggle-btn" id="tableFilterToggle">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+        Filtrar
+        <span class="filter-active-dot" id="filterActiveDot" style="display:none"></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="table-box">
+    <!-- Painel de filtros -->
+    <div class="table-filter-panel" id="tableFilterPanel">
+      <div class="table-filter-grid">
+        <div class="form-group">
+          <label>De</label>
+          <input type="date" id="filterDateFrom" />
+        </div>
+        <div class="form-group">
+          <label>Até</label>
+          <input type="date" id="filterDateTo" />
+        </div>
+        <div class="form-group">
+          <label>Operador</label>
+          <input type="text" id="filterOperator" placeholder="Nome do operador…" />
+        </div>
+        <div class="form-group">
+          <label>Turno</label>
+          <select id="filterShift">
+            <option value="">Todos</option>
+            <option value="Manhã">Manhã</option>
+            <option value="Tarde">Tarde</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-filter-actions">
+        <button class="btn-secondary btn-sm" id="filterClearBtn">Limpar</button>
+        <button class="btn-primary btn-sm" id="filterApplyBtn">Aplicar</button>
+      </div>
+    </div>
+
+    <!-- Tabela compacta -->
+    <div class="reg-table-wrapper">
+      <table class="reg-table">
+        <thead>
+          <tr>
+            <th style="width:36px"></th>
+            <th>Data</th>
+            <th>Quiosque</th>
+            <th>Turno</th>
+            <th>Operador</th>
+            <th>Total Venda</th>
+            <th>Sobra/Falta</th>
+            <th>Conciliação</th>
+            <th style="width:80px">Ações</th>
+          </tr>
+        </thead>
+        <tbody id="dashboardBody">
+          <tr>
+            <td colspan="9" class="loading">
+              <span class="spinner"></span> carregando...
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+  <!-- ── ABA: CARTÕES ── -->
+  <section id="tab-cartoes" class="tab-section">
+    <div class="tab-header">
+      <h2 class="tab-title">Consolidação de Cartões</h2>
+      <div class="tab-header-actions">
+        <span class="badge" id="cartoesCountBadge">0 transações</span>
+        <button class="filter-toggle-btn" id="cartoesFilterToggle">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+          Filtrar
+          <span class="filter-active-dot" id="cartoesFilterDot" style="display:none"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Cards de resumo -->
+    <div class="cards" id="cartoesCards" style="margin-bottom:1.5rem">
+      <div class="card green">
+        <div class="card-label"><span class="card-dot"></span>Total Bruto</div>
+        <div class="card-value" id="cartoesBruto">—</div>
+      </div>
+      <div class="card blue">
+        <div class="card-label"><span class="card-dot"></span>Total Taxas</div>
+        <div class="card-value" id="cartoesTaxas">—</div>
+      </div>
+      <div class="card neutral">
+        <div class="card-label"><span class="card-dot"></span>Total Líquido</div>
+        <div class="card-value" id="cartoesLiquido">—</div>
+      </div>
+      <div class="card orange">
+        <div class="card-label"><span class="card-dot"></span>A Receber (próx. 7 dias)</div>
+        <div class="card-value" id="cartoesReceberBreve">—</div>
+      </div>
+    </div>
+
+    <!-- Cards por empresa (gerado dinamicamente) -->
+    <div id="cartoesEmpresasCards" style="margin-bottom:1.5rem;display:none">
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--text-soft,#8a8a85);margin-bottom:10px">Por empresa</div>
+      <div class="cards" id="cartoesEmpresasCardsInner"></div>
+    </div>
+
+    <!-- Alertas de recebimento -->
+    <div id="cartoesAlertasRecebimento" style="display:none;margin-bottom:1.25rem"></div>
+
+    <!-- Filtros -->
+    <div class="table-box" style="margin-bottom:1.25rem">
+      <div class="table-filter-panel" id="cartoesFilterPanel">
+        <div class="table-filter-grid">
+          <div class="form-group">
+            <label>De</label>
+            <input type="date" id="cartoesDateFrom" />
+          </div>
+          <div class="form-group">
+            <label>Até</label>
+            <input type="date" id="cartoesDateTo" />
+          </div>
+          <div class="form-group">
+            <label>Quiosque</label>
+            <select id="cartoesKioskFilter">
+              <option value="">Todos os quiosques</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Empresa</label>
+            <select id="cartoesEmpresaFilter">
+              <option value="">Todas</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Bandeira</label>
+            <select id="cartoesBandeiraFilter">
+              <option value="">Todas</option>
+              <option value="visa">Visa</option>
+              <option value="elo">Elo</option>
+              <option value="mastercard">Mastercard</option>
+              <option value="boleria">Boleria</option>
+              <option value="alelo">Alelo</option>
+              <option value="sodexo">Sodexo</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Forma</label>
+            <select id="cartoesFormaFilter">
+              <option value="">Todas</option>
+              <option value="debito">Débito</option>
+              <option value="credito">Crédito</option>
+              <option value="voucher">Voucher</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Status</label>
+            <select id="cartoesStatusFilter">
+              <option value="">Todos</option>
+              <option value="pendente">A receber</option>
+              <option value="recebido">Recebido</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-filter-actions">
+          <button class="btn-secondary btn-sm" id="cartoesClearBtn">Limpar filtros</button>
+          <button class="btn-primary btn-sm" id="cartoesApplyBtn">Aplicar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabela -->
+    <div class="table-box">
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Data Venda</th>
+              <th>Previsão Recebimento</th>
+              <th>Empresa</th>
+              <th>Quiosque</th>
+              <th>Maquininha</th>
+              <th>Bandeira</th>
+              <th>Forma</th>
+              <th>Valor Bruto</th>
+              <th>Taxa (%)</th>
+              <th>Valor Taxa</th>
+              <th>Valor Líquido</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="cartoesBody">
+            <tr>
+              <td colspan="11" class="loading"><span class="spinner"></span> carregando...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ABA: AVISOS ── -->
+  <section id="tab-avisos" class="tab-section">
+    <div class="tab-header">
+      <h2 class="tab-title">Caderno de avisos</h2>
+      <div class="table-header-right">
+        <span class="badge" id="notesBadge">0 avisos</span>
+        <button class="filter-toggle-btn" id="notesFilterToggle">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+          Filtrar
+          <span class="filter-active-dot" id="notesFilterDot" style="display:none"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="table-box" style="margin-bottom:1.5rem">
+      <div class="table-filter-panel" id="notesFilterPanel">
+        <div class="table-filter-grid">
+          <div class="form-group">
+            <label>De</label>
+            <input type="date" id="notesDateFrom" />
+          </div>
+          <div class="form-group">
+            <label>Até</label>
+            <input type="date" id="notesDateTo" />
+          </div>
+          <div class="form-group">
+            <label>Quiosque</label>
+            <select id="notesKioskFilter">
+              <option value="">Todos</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Status</label>
+            <select id="notesStatusFilter">
+              <option value="">Todos</option>
+              <option value="unread">Não lidos</option>
+              <option value="read">Lidos</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-filter-actions">
+          <button class="btn-secondary btn-sm" id="notesClearBtn">Limpar</button>
+          <button class="btn-primary btn-sm" id="notesApplyBtn">Aplicar</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="notesList">
+      <p style="color:var(--text-soft);font-size:13px">Nenhum aviso no período selecionado.</p>
+    </div>
+  </section>
+
+  <!-- ── ABA: ALERTAS ── -->
+  <section id="tab-alertas" class="tab-section">
+    <div class="tab-header">
+      <h2 class="tab-title">Histórico de alertas</h2>
+      <div class="table-header-right">
+        <span class="badge" id="alertsTabBadge">0 alertas</span>
+        <button class="filter-toggle-btn" id="alertsFilterToggle">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+          Filtrar
+          <span class="filter-active-dot" id="alertsFilterDot" style="display:none"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="table-box" style="margin-bottom:1.5rem">
+      <div class="table-filter-panel" id="alertsFilterPanel">
+        <div class="table-filter-grid">
+          <div class="form-group">
+            <label>De</label>
+            <input type="date" id="alertsDateFrom" />
+          </div>
+          <div class="form-group">
+            <label>Até</label>
+            <input type="date" id="alertsDateTo" />
+          </div>
+          <div class="form-group">
+            <label>Quiosque</label>
+            <select id="alertsKioskFilter">
+              <option value="">Todos</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-filter-actions">
+          <button class="btn-secondary btn-sm" id="alertsClearBtn">Limpar</button>
+          <button class="btn-primary btn-sm" id="alertsApplyBtn">Aplicar</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="alertsTabList">
+      <p style="color:var(--text-soft);font-size:13px">Carregando...</p>
+    </div>
+  </section>
+
+  <!-- ── ABA: EQUIPE ── -->
+  <section id="tab-equipe" class="tab-section">
+    <div class="tab-header">
+      <h2 class="tab-title">Equipe</h2>
+      <span class="badge" id="teamBadge">—</span>
+    </div>
+
+    <!-- Formulário de criação -->
+    <div class="table-box" style="margin-bottom:1.5rem">
+      <div class="table-header">
+        <span class="table-title">Novo usuário</span>
+      </div>
+      <div class="pm-body">
+        <div class="form-grid" style="margin-bottom:1rem">
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="teamEmail" placeholder="operador@empresa.com" />
+          </div>
+          <div class="form-group">
+            <label>Senha</label>
+            <input type="password" id="teamPassword" placeholder="Mínimo 6 caracteres" />
+          </div>
+          <div class="form-group">
+            <label>Função</label>
+            <select id="teamRole">
+              <option value="operator">Operador</option>
+              <option value="manager">Gerente</option>
+              <option value="admin">Admin</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Quiosque</label>
+            <select id="teamKiosk">
+              <option value="">Selecione…</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:1rem">
+          <button class="btn-primary" id="teamCreateBtn">Criar usuário</button>
+          <span id="teamMsg" style="display:none;font-size:13px;font-weight:500"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lista de membros -->
+    <div class="table-box">
+      <div class="table-header">
+        <span class="table-title">Membros da equipe</span>
+      </div>
+      <div class="pm-body" id="teamList">
+        <p class="loading"><span class="spinner"></span> carregando...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ABA: CONFIGURAÇÕES ── -->
+  <section id="tab-configuracoes" class="tab-section">
+    <div class="tab-header">
+      <h2 class="tab-title">Configurações</h2>
+      <p class="tab-subtitle">Gerencie quiosques e formas de pagamento</p>
+    </div>
+
+    <!-- TAXAS DE CARTÃO -->
+    <div class="table-box" style="margin-bottom:1.5rem">
+      <div class="table-header">
+        <span class="table-title">Taxas por bandeira</span>
+        <span style="font-size:11px;color:var(--text-soft,#8a8a85)">Alterar recalcula todos os valores líquidos</span>
+      </div>
+      <div class="pm-body">
+        <div id="cardRatesList" style="margin-bottom:0.5rem">
+          <p class="loading"><span class="spinner"></span> carregando...</p>
+        </div>
+        <p id="cardRatesMsg" style="display:none;font-size:13px;font-weight:500;margin-top:0.75rem"></p>
+      </div>
+    </div>
+
+    <!-- EMPRESAS / MAQUININHAS -->
+    <div class="table-box" style="margin-bottom:1.5rem">
+      <div class="table-header">
+        <span class="table-title">Empresas e Maquininhas</span>
+        <span style="font-size:11px;color:var(--text-soft,#8a8a85)">Vincule cada maquininha a uma empresa/CNPJ</span>
+      </div>
+      <div class="pm-body">
+        <!-- Cadastro de empresa -->
+        <div style="margin-bottom:1rem">
+          <p style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--text-soft,#8a8a85);margin-bottom:8px">Nova empresa</p>
+          <div class="pm-add-row" style="gap:8px;flex-wrap:wrap">
+            <input type="text" id="empresaNome" placeholder="Nome da empresa…" maxlength="60" style="flex:1;min-width:140px"/>
+            <input type="text" id="empresaCnpj" placeholder="CNPJ (opcional)" maxlength="30" style="flex:1;min-width:140px"/>
+            <button class="btn-primary btn-sm" id="empresaAddBtn">+ Adicionar empresa</button>
+          </div>
+          <p id="empresaMsg" style="display:none;font-size:13px;font-weight:500;margin-top:0.5rem"></p>
+        </div>
+
+        <!-- Lista de empresas -->
+        <div id="empresasList" style="margin-bottom:1.25rem"></div>
+
+        <!-- Vínculo maquininha → empresa -->
+        <div style="border-top:1px solid var(--border,#e8e8e4);padding-top:1rem">
+          <p style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--text-soft,#8a8a85);margin-bottom:8px">Vincular maquininha a empresa</p>
+          <p style="font-size:12px;color:var(--text-soft,#8a8a85);margin-bottom:10px">Maquininhas detectadas nos lançamentos dos operadores. Vincule cada uma à empresa correta.</p>
+          <div id="maquininhaVinculoList">
+            <p class="loading"><span class="spinner"></span> carregando...</p>
+          </div>
+          <p id="vinculoMsg" style="display:none;font-size:13px;font-weight:500;margin-top:0.75rem"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUIOSQUES -->
+    <div class="table-box" style="margin-bottom:1.5rem">
+      <div class="table-header">
+        <span class="table-title">Quiosques</span>
+        <span class="badge" id="kiosksMgmtBadge">—</span>
+      </div>
+      <div class="pm-body">
+        <div id="kiosksMgmtList" style="margin-bottom:1rem"></div>
+        <div class="pm-add-row">
+          <input type="text" id="kiosksMgmtName" placeholder="Nome do quiosque…" maxlength="60"/>
+          <button class="btn-primary btn-sm" id="kiosksMgmtAddBtn">+ Adicionar</button>
+        </div>
+        <p id="kiosksMgmtMsg" style="display:none;font-size:13px;font-weight:500;margin-top:0.75rem"></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- MODAL EDIÇÃO -->
+<div id="editModal" class="modal-overlay" style="display:none">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title">Editar Registro</span>
+      <button class="modal-close" id="modalClose">×</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="editId" />
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Data</label>
+          <input type="date" id="editDate" />
+        </div>
+        <div class="form-group">
+          <label>Turno</label>
+            <select id="editShift">
+             <option value="Manhã">Manhã</option>
+             <option value="Tarde">Tarde</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Operador</label>
+          <input type="text" id="editOperator" placeholder="Nome do operador" />
+        </div>
+        <div class="form-group">
+          <label>Abertura de caixa (R$)</label>
+          <input type="number" id="editOpeningBalance" step="0.01" min="0" placeholder="0,00" />
+        </div>
+        <div class="form-group">
+          <label>Vendas Dinheiro (R$)</label>
+          <input type="number" id="editCashSales" step="0.01" min="0" placeholder="0,00" />
+        </div>
+        <div class="form-group">
+          <label>Vendas Pix (R$)</label>
+          <input type="number" id="editPixSales" step="0.01" min="0" placeholder="0,00" />
+        </div>
+        <div class="form-group">
+          <label>iFood (R$)</label>
+          <input type="number" id="editIfood" step="0.01" min="0" placeholder="0,00" />
+        </div>
+        <div class="form-group">
+          <label>Delivery (R$)</label>
+          <input type="number" id="editDelivery" step="0.01" min="0" placeholder="0,00" />
+        </div>
+        <div class="form-group">
+          <label>Total Vendas (R$)</label>
+          <input type="number" id="editTotalSales" step="0.01" min="0" placeholder="0,00" readonly style="background:#f7f7f5;color:#8a8a85;cursor:not-allowed;" />
+        </div>
+        <div class="form-group">
+          <label>Despesas (R$)</label>
+          <input type="number" id="editExpenses" step="0.01" min="0" placeholder="0,00" />
+        </div>
+        <div class="form-group">
+          <label>Dinheiro Contado (R$)</label>
+          <input type="number" id="editCash" step="0.01" min="0" placeholder="0,00" />
+        </div>
+        <div class="form-group">
+          <label>Saldo Esperado (calculado)</label>
+          <input type="number" id="editExpectedCash" step="0.01" placeholder="0,00" readonly style="background:#f7f7f5;color:#8a8a85;cursor:not-allowed;" />
+        </div>
+        <div class="form-group">
+          <label>Sobra/Falta (calculado)</label>
+          <input type="number" id="editDifference" step="0.01" placeholder="0,00" readonly style="background:#f7f7f5;color:#8a8a85;cursor:not-allowed;" />
+        </div>
+      </div>
+
+      <!-- Maquininhas do turno -->
+      <div id="editMaquininhasSection" style="display:none;margin-top:1.25rem;border-top:1px solid var(--border,#e8e8e4);padding-top:1.25rem">
+        <p style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--text-soft,#8a8a85);margin-bottom:10px">Maquininhas do turno — vincular empresa</p>
+        <div id="editMaquininhasList"></div>
+        <p id="editMaquininhasMsg" style="display:none;font-size:13px;font-weight:500;margin-top:8px"></p>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" id="modalCancel">Cancelar</button>
+      <button class="btn-primary" id="modalSave">Salvar alterações</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL EXCLUSÃO -->
+<div id="deleteModal" class="modal-overlay" style="display:none">
+  <div class="modal modal-sm">
+    <div class="modal-header">
+      <span class="modal-title">Excluir registro</span>
+      <button class="modal-close" id="deleteModalClose">×</button>
+    </div>
+    <div class="modal-body">
+      <p class="delete-warning">Tem certeza que deseja excluir este registro? Esta ação não pode ser desfeita.</p>
+      <input type="hidden" id="deleteId" />
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" id="deleteCancelBtn">Cancelar</button>
+      <button class="btn-danger" id="deleteConfirmBtn">Sim, excluir</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL AVISO -->
+<div id="noteModal" class="modal-overlay" style="display:none">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title">Aviso do operador</span>
+      <button class="modal-close" id="noteModalClose">×</button>
+    </div>
+    <div class="modal-body">
+      <p id="noteMetaText" style="font-size:12px;color:#8a8a85;margin-bottom:.75rem"></p>
+      <div id="noteReadBadge" style="display:none;margin-bottom:.75rem">
+        <span class="note-read-tag">✓ Lido</span>
+      </div>
+      <p id="noteBodyText" style="font-size:14px;line-height:1.6;color:#1a1a18;white-space:pre-wrap;background:var(--bg,#f7f7f5);border-radius:8px;padding:12px 14px;margin-bottom:1rem"></p>
+      <div class="form-group">
+        <label style="font-size:12px;font-weight:600;color:#8a8a85;text-transform:uppercase;letter-spacing:.5px">Resposta do admin</label>
+        <textarea id="noteReplyInput" rows="3" placeholder="Digite sua resposta…" style="resize:vertical;width:100%;font-family:inherit;font-size:13px;padding:10px 12px;border:1px solid var(--border,#e8e8e4);border-radius:8px;background:#fff;color:#1a1a18;outline:none;line-height:1.5;margin-top:6px"></textarea>
+      </div>
+      <div id="noteExistingReply" style="display:none;margin-top:.75rem">
+        <p style="font-size:11px;font-weight:600;color:#8a8a85;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Resposta enviada</p>
+        <p id="noteReplyText" style="font-size:13px;line-height:1.6;color:#1a1a18;background:var(--accent-light,#e6f7f2);border-radius:8px;padding:10px 14px;white-space:pre-wrap"></p>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" id="noteModalOk">Fechar</button>
+      <button class="btn-primary" id="noteMarkReadBtn">✓ Marcar como lido e responder</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CONFIRMAR REMOÇÃO FORMA DE PAGAMENTO -->
+<div class="modal-overlay" id="pmConfirmModal" style="display:none">
+  <div class="modal modal-sm">
+    <div class="modal-header">
+      <span class="modal-title">Remover forma de pagamento</span>
+      <button class="modal-close" id="pmConfirmClose">×</button>
+    </div>
+    <div class="modal-body">
+      <p class="delete-warning">Tem certeza que deseja remover <strong id="pmConfirmName"></strong>?<br>Esta ação não pode ser desfeita.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary btn-sm" id="pmConfirmCancel">Cancelar</button>
+      <button class="btn-danger btn-sm" id="pmConfirmOk">Remover</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CONFIRMAR REMOÇÃO MEMBRO -->
+<div class="modal-overlay" id="teamDeleteModal" style="display:none">
+  <div class="modal modal-sm">
+    <div class="modal-header">
+      <span class="modal-title">Remover membro</span>
+      <button class="modal-close" id="teamDeleteClose">×</button>
+    </div>
+    <div class="modal-body">
+      <p class="delete-warning">Tem certeza que deseja remover <strong id="teamDeleteEmail"></strong>?<br>Esta ação não pode ser desfeita.</p>
+      <input type="hidden" id="teamDeleteId" />
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" id="teamDeleteCancel">Cancelar</button>
+      <button class="btn-danger" id="teamDeleteConfirm">Sim, remover</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CONFIRMAR REMOÇÃO QUIOSQUE -->
+<div class="modal-overlay" id="kioskDeleteModal" style="display:none">
+  <div class="modal modal-sm">
+    <div class="modal-header">
+      <span class="modal-title">Excluir quiosque</span>
+      <button class="modal-close" id="kioskDeleteClose">×</button>
+    </div>
+    <div class="modal-body">
+      <p class="delete-warning">Tem certeza que deseja excluir <strong id="kioskDeleteName"></strong>?<br>Esta ação não pode ser desfeita.</p>
+      <input type="hidden" id="kioskDeleteId" />
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" id="kioskDeleteCancel">Cancelar</button>
+      <button class="btn-danger" id="kioskDeleteConfirm">Sim, excluir</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script type="module" src="./js/modules/dashboard.js"></script>
+</body>
+</html>

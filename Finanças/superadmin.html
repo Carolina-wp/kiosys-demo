@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kiosys — Super Admin</title>
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/superadmin.css" />
+</head>
+<body>
+
+  <!-- TELA DE BOAS-VINDAS -->
+<div id="welcomeScreen" style="display:none">
+  <div class="welcome-screen">
+    <div class="welcome-eyebrow">kiosys · super admin</div>
+    <h1 class="welcome-title">Olá, <em>Carol</em> </h1>
+    <p class="welcome-sub">painel de controle do sistema</p>
+    <button class="welcome-btn" id="welcomeBtn">Entrar no painel</button>
+  </div>
+</div>
+  
+  <div id="appScreen">
+    <div class="sa-layout">
+
+      <!-- SIDEBAR -->
+      <aside class="sa-sidebar">
+
+        <div class="sa-profile">
+          <div class="sa-avatar-wrap">
+            <div class="sa-avatar" id="saAvatar">SA</div>
+            <div class="sa-avatar-edit">
+              <svg viewBox="0 0 12 12"><path d="M8.5 1.5l2 2L3 11H1V9L8.5 1.5z"/></svg>
+            </div>
+          </div>
+          <div class="sa-profile-name">Super Admin</div>
+          <div class="sa-profile-role">kiosys</div>
+          <div class="sa-profile-badge">
+            <span class="sa-profile-dot"></span>
+            <span id="saUserEmail">—</span>
+          </div>
+        </div>
+
+        <nav class="sa-nav-section">
+          <div class="sa-nav-label">Sistema</div>
+
+          <button class="sa-nav-item active" data-tab="overview">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="1" y="1" width="6" height="6" rx="1.5"/>
+              <rect x="9" y="1" width="6" height="6" rx="1.5"/>
+              <rect x="1" y="9" width="6" height="6" rx="1.5"/>
+              <rect x="9" y="9" width="6" height="6" rx="1.5"/>
+            </svg>
+            Visão geral
+          </button>
+
+          <button class="sa-nav-item" data-tab="empresas">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="2" y="5" width="12" height="9" rx="1.5"/>
+              <path d="M5 5V4a3 3 0 016 0v1"/>
+            </svg>
+            Empresas
+          </button>
+
+          <button class="sa-nav-item" data-tab="usuarios">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="8" cy="5" r="3"/>
+              <path d="M2 14c0-3.314 2.686-5 6-5s6 1.686 6 5"/>
+            </svg>
+            Usuários
+          </button>
+
+          <div class="sa-nav-label">Monitoramento</div>
+
+          <button class="sa-nav-item" data-tab="seguranca">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M8 1l5 2.5V8c0 3-2.5 5.5-5 6.5C5.5 13.5 3 11 3 8V3.5L8 1z"/>
+            </svg>
+            Segurança
+          </button>
+
+          <button class="sa-nav-item" data-tab="bugs">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="8" cy="8" r="6"/>
+              <path d="M8 5v3.5l2 1.5"/>
+            </svg>
+            Bugs
+            <span class="sa-nav-badge" id="bugsBadge" style="display:none">!</span>
+          </button>
+
+          <div class="sa-nav-label">Ações</div>
+
+          <button class="sa-nav-item" data-tab="criar">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="8" cy="8" r="6"/>
+              <path d="M8 5v6M5 8h6"/>
+            </svg>
+            Criar empresa
+          </button>
+        </nav>
+
+        <div class="sa-sidebar-footer">
+          <div class="sa-theme-toggle" id="themeToggle">
+            <div class="sa-theme-opt active" data-theme="dark">Escuro</div>
+            <div class="sa-theme-opt" data-theme="light">Claro</div>
+          </div>
+          <button class="sa-btn ghost" id="saLogoutBtn" style="width:100%; margin-top:8px; font-size:11px;">
+            Sair
+          </button>
+        </div>
+      </aside>
+
+      <!-- CONTEÚDO -->
+      <div class="sa-content">
+
+        <header class="sa-topbar">
+          <span class="sa-topbar-title" id="topbarTitle">Visão Geral</span>
+          <div class="sa-topbar-right">
+            <div class="sa-notif">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M8 1.5A4.5 4.5 0 013.5 6v3l-1 1.5h11L12.5 9V6A4.5 4.5 0 008 1.5z"/>
+                <path d="M6.5 12.5a1.5 1.5 0 003 0"/>
+              </svg>
+              <span class="sa-notif-dot" id="notifDot" style="display:none"></span>
+            </div>
+          </div>
+        </header>
+
+        <main class="sa-main">
+
+          <!-- VISÃO GERAL -->
+          <section class="sa-section active" id="tab-overview">
+            <h1 class="sa-page-title">Visão Geral</h1>
+            <p class="sa-page-sub">status do sistema em tempo real</p>
+
+            <div class="sa-kpi-grid" id="overviewCards">
+              <div class="sa-kpi">
+                <div class="sa-kpi-label">Empresas ativas</div>
+                <div class="sa-kpi-value accent" id="countAtivas">—</div>
+              </div>
+              <div class="sa-kpi">
+                <div class="sa-kpi-label">Bloqueadas</div>
+                <div class="sa-kpi-value danger" id="countBloqueadas">—</div>
+              </div>
+              <div class="sa-kpi">
+                <div class="sa-kpi-label">Total usuários</div>
+                <div class="sa-kpi-value" id="countUsuarios">—</div>
+              </div>
+              <div class="sa-kpi">
+                <div class="sa-kpi-label">Turnos hoje</div>
+                <div class="sa-kpi-value" id="countTurnos">—</div>
+              </div>
+              <div class="sa-kpi">
+                <div class="sa-kpi-label">Falhas de login (7d)</div>
+                <div class="sa-kpi-value" id="countFalhas">—</div>
+              </div>
+              <div class="sa-kpi">
+                <div class="sa-kpi-label">Dados incompletos</div>
+                <div class="sa-kpi-value" id="countIncompletos">—</div>
+              </div>
+            </div>
+
+            <div class="sa-panel">
+              <div class="sa-panel-header">
+                <span class="sa-panel-title">Empresas sem uso recente (7+ dias)</span>
+              </div>
+              <div id="inativasList" class="sa-loading">
+                <span class="sa-spinner"></span> carregando...
+              </div>
+            </div>
+
+            <div class="sa-panel">
+              <div class="sa-panel-header">
+                <span class="sa-panel-title">Últimos acessos</span>
+              </div>
+              <div id="recentLogs" class="sa-loading">
+                <span class="sa-spinner"></span> carregando...
+              </div>
+            </div>
+          </section>
+
+          <!-- EMPRESAS -->
+          <section class="sa-section" id="tab-empresas">
+            <h1 class="sa-page-title">Empresas</h1>
+            <p class="sa-page-sub">gerenciar status e acesso</p>
+
+            <div class="sa-panel">
+              <div class="sa-panel-header">
+                <span class="sa-panel-title">Todas as empresas</span>
+                <button class="sa-btn ghost" id="refreshEmpresas">↻ atualizar</button>
+              </div>
+              <div class="sa-table-wrapper">
+                <table class="sa-table">
+                  <thead>
+                    <tr>
+                      <th>Empresa</th>
+                      <th>Status</th>
+                      <th>Criada em</th>
+                      <th>Último turno</th>
+                      <th>Usuários</th>
+                      <th>Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody id="empresasBody">
+                    <tr>
+                      <td colspan="6" class="sa-loading">
+                        <span class="sa-spinner"></span> carregando...
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- USUÁRIOS -->
+          <section class="sa-section" id="tab-usuarios">
+            <h1 class="sa-page-title">Usuários</h1>
+            <p class="sa-page-sub">gerenciar e resetar senhas</p>
+
+            <div class="sa-panel" style="margin-bottom: 10px">
+              <div class="sa-panel-header">
+                <span class="sa-panel-title">Resetar senha</span>
+              </div>
+              <div style="padding: 1.25rem 1.5rem">
+                <!-- FIX: form com id="resetForm" que o JS escuta -->
+                <form id="resetForm" onsubmit="return false" autocomplete="off">
+                  <div class="sa-form-row">
+                    <div class="sa-form-group">
+                      <label for="resetEmail">Email do usuário</label>
+                      <input type="email" id="resetEmail" placeholder="operador@empresa.com" autocomplete="email" />
+                    </div>
+                    <div class="sa-form-group" style="max-width: 220px">
+                      <label for="resetPassword">Nova senha</label>
+                      <input type="password" id="resetPassword" placeholder="mínimo 6 caracteres" autocomplete="new-password" />
+                    </div>
+                    <button type="submit" class="sa-btn primary" id="resetBtn" style="height: 38px; align-self: flex-end">
+                      Resetar
+                    </button>
+                  </div>
+                </form>
+                <p class="sa-form-msg" id="resetMsg"></p>
+              </div>
+            </div>
+
+            <div class="sa-panel">
+              <div class="sa-panel-header">
+                <span class="sa-panel-title">Todos os usuários</span>
+              </div>
+              <div class="sa-table-wrapper">
+                <table class="sa-table">
+                  <thead>
+                    <tr>
+                      <th>Email</th>
+                      <th>Role</th>
+                      <th>Empresa</th>
+                      <th>Criado em</th>
+                    </tr>
+                  </thead>
+                  <tbody id="usuariosBody">
+                    <tr>
+                      <td colspan="4" class="sa-loading">
+                        <span class="sa-spinner"></span> carregando...
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- SEGURANÇA -->
+          <section class="sa-section" id="tab-seguranca">
+            <h1 class="sa-page-title">Segurança</h1>
+            <p class="sa-page-sub">tentativas de acesso e atividade suspeita</p>
+
+            <div class="sa-kpi-grid" style="margin-bottom: 10px">
+              <div class="sa-kpi">
+                <div class="sa-kpi-label">Falhas hoje</div>
+                <div class="sa-kpi-value danger" id="secFalhasHoje">—</div>
+              </div>
+              <div class="sa-kpi">
+                <div class="sa-kpi-label">Falhas (7 dias)</div>
+                <div class="sa-kpi-value" id="secFalhas7d">—</div>
+              </div>
+              <div class="sa-kpi">
+                <div class="sa-kpi-label">Acessos bloqueados</div>
+                <div class="sa-kpi-value" id="secBloqueados">—</div>
+              </div>
+            </div>
+
+            <div class="sa-panel">
+              <div class="sa-panel-header">
+                <span class="sa-panel-title">Log de acessos</span>
+              </div>
+              <div id="logsBody" class="sa-loading">
+                <span class="sa-spinner"></span> carregando...
+              </div>
+            </div>
+          </section>
+
+          <!-- BUGS -->
+          <section class="sa-section" id="tab-bugs">
+            <h1 class="sa-page-title">Bugs &amp; Qualidade</h1>
+            <p class="sa-page-sub">dados incompletos e anomalias</p>
+
+            <div class="sa-panel" style="margin-bottom: 10px">
+              <div class="sa-panel-header">
+                <span class="sa-panel-title">Turnos sem maquininha</span>
+              </div>
+              <div class="sa-table-wrapper">
+                <table class="sa-table">
+                  <thead>
+                    <tr><th>Data</th><th>Empresa</th><th>Operador</th><th>Quiosque</th></tr>
+                  </thead>
+                  <tbody id="bugsSemMaquininha">
+                    <tr><td colspan="4" class="sa-loading"><span class="sa-spinner"></span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="sa-panel" style="margin-bottom: 10px">
+              <div class="sa-panel-header">
+                <span class="sa-panel-title">Notas sem resposta há 3+ dias</span>
+              </div>
+              <div class="sa-table-wrapper">
+                <table class="sa-table">
+                  <thead>
+                    <tr><th>Data</th><th>Empresa</th><th>Operador</th><th>Nota</th></tr>
+                  </thead>
+                  <tbody id="bugsSemResposta">
+                    <tr><td colspan="4" class="sa-loading"><span class="sa-spinner"></span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="sa-panel">
+              <div class="sa-panel-header">
+                <span class="sa-panel-title">Conciliações com erro frequente</span>
+              </div>
+              <div class="sa-table-wrapper">
+                <table class="sa-table">
+                  <thead>
+                    <tr><th>Empresa</th><th>Operador</th><th>Erros</th></tr>
+                  </thead>
+                  <tbody id="bugsReconciliacoes">
+                    <tr><td colspan="3" class="sa-loading"><span class="sa-spinner"></span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- CRIAR EMPRESA -->
+          <section class="sa-section" id="tab-criar">
+            <h1 class="sa-page-title">Criar Empresa</h1>
+            <p class="sa-page-sub">adicionar novo cliente ao sistema</p>
+
+            <div class="sa-panel">
+              <div class="sa-panel-header">
+                <span class="sa-panel-title">Nova empresa + admin</span>
+              </div>
+              <div style="padding: 1.5rem">
+                <!-- FIX: form com id="criarEmpresaForm" que o JS escuta -->
+                <form id="criarEmpresaForm" onsubmit="return false" autocomplete="off">
+                  <div class="sa-form-row">
+                    <div class="sa-form-group">
+                      <label for="novaEmpresaNome">Nome da empresa</label>
+                      <input type="text" id="novaEmpresaNome" placeholder="Ex: Lanchonete Silva" autocomplete="off" />
+                    </div>
+                  </div>
+                  <div class="sa-form-row">
+                    <div class="sa-form-group">
+                      <label for="novaAdminEmail">Email do admin</label>
+                      <input type="email" id="novaAdminEmail" placeholder="admin@empresa.com" autocomplete="email" />
+                    </div>
+                    <div class="sa-form-group">
+                      <label for="novaAdminSenha">Senha do admin</label>
+                      <input type="password" id="novaAdminSenha" placeholder="mínimo 6 caracteres" autocomplete="new-password" />
+                    </div>
+                  </div>
+                  <button type="submit" class="sa-btn primary" id="criarEmpresaBtn">
+                    Criar empresa e admin
+                  </button>
+                </form>
+                <p class="sa-form-msg" id="criarMsg"></p>
+              </div>
+            </div>
+          </section>
+
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Tab switching
+    document.querySelectorAll('.sa-nav-item[data-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tab = btn.dataset.tab;
+        document.querySelectorAll('.sa-nav-item').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.sa-section').forEach(s => s.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + tab)?.classList.add('active');
+        const titles = {
+          overview: 'Visão Geral', empresas: 'Empresas', usuarios: 'Usuários',
+          seguranca: 'Segurança', bugs: 'Bugs', criar: 'Criar Empresa'
+        };
+        document.getElementById('topbarTitle').textContent = titles[tab] || '';
+      });
+    });
+
+    // Theme toggle
+    document.querySelectorAll('.sa-theme-opt').forEach(opt => {
+      opt.addEventListener('click', () => {
+        document.querySelectorAll('.sa-theme-opt').forEach(o => o.classList.remove('active'));
+        opt.classList.add('active');
+        document.getElementById('appScreen').classList.toggle('light', opt.dataset.theme === 'light');
+      });
+    });
+
+    // Animate on load
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        document.querySelectorAll('.sa-kpi, .sa-panel').forEach((el, i) => {
+          setTimeout(() => el.classList.add('anim-in'), i * 60);
+        });
+      }, 100);
+    });
+  </script>
+
+  <script type="module" src="js/modules/superadmin.js"></script>
+</body>
+</html>

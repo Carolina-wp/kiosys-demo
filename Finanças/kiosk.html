@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiosys — Operador</title>
+  <link rel="stylesheet" href="./css/kiosk.css">
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+</head>
+<body>
+
+<header>
+  <div class="logo">kiosys<span>operador</span></div>
+  <div class="header-right">
+    <span class="user-badge" id="userEmail"></span>
+    <button class="logout-btn" id="logoutBtn">Sair</button>
+  </div>
+</header>
+
+<main>
+  <h1>Lançamento Diário</h1>
+  <p class="subtitle">Registre as vendas e despesas do turno</p>
+
+  <div class="form-card">
+
+    <!-- BLOCO 1 — INFORMAÇÕES DO TURNO -->
+    <div class="form-card-title">
+      <span class="block-number">1</span>
+      Informações do turno
+    </div>
+    <div class="form-grid-2" style="margin-bottom:1.5rem">
+      <div class="input-group">
+        <label for="kiosk">Quiosque</label>
+        <select id="kiosk"><option value="">Selecione...</option></select>
+      </div>
+      <div class="input-group">
+        <label for="date">Data</label>
+        <input type="date" id="date" readonly style="background:#f0f0ec;color:#8a8a85;cursor:not-allowed;"/>
+      </div>
+    </div>
+    <div class="form-grid-2" style="margin-bottom:1.5rem">
+      <div class="input-group">
+        <label for="shift">Período</label>
+        <select id="shift">
+          <option value="Manhã">Manhã</option>
+          <option value="Tarde">Tarde</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label for="operator_name">Operador</label>
+        <input type="text" id="operator_name" placeholder="Nome do operador"/>
+      </div>
+    </div>
+
+    <hr class="divider"/>
+
+    <!-- BLOCO 2 — FORMAS DE PAGAMENTO -->
+    <div class="form-card-title">
+      <span class="block-number">2</span>
+      Formas de pagamento recebidas
+    </div>
+    <p class="block-hint">Informe os valores de cada maquininha separadamente.</p>
+
+    <!-- Container de maquininhas -->
+    <div id="machinesContainer"></div>
+
+    <button type="button" class="add-machine-btn" id="addMachine">+ Adicionar maquininha</button>
+
+    <!-- iFood / Delivery -->
+    <div class="form-grid-2" style="margin-top:1.25rem;margin-bottom:1.5rem">
+      <div class="input-group">
+        <label for="ifood_sales">iFood (R$)</label>
+        <input type="text" inputmode="numeric" id="ifood_sales" placeholder="0,00"/>
+      </div>
+      <div class="input-group">
+        <label for="delivery_sales">Delivery (R$)</label>
+        <input type="text" inputmode="numeric" id="delivery_sales" placeholder="0,00"/>
+      </div>
+    </div>
+
+    <hr class="divider"/>
+
+    <!-- BLOCO 3 — CAIXA FÍSICO -->
+    <div class="form-card-title">
+      <span class="block-number">3</span>
+      Caixa físico
+    </div>
+
+    <div class="form-grid-2" style="margin-bottom:1rem">
+      <div class="input-group">
+        <label for="opening_balance">Saldo de abertura / Troco inicial (R$)</label>
+        <input type="text" inputmode="numeric" id="opening_balance" placeholder="0,00"/>
+        <span class="field-hint">Deixe 0 se não iniciou com troco</span>
+      </div>
+      <div class="input-group">
+        <label for="cash_counted">Dinheiro físico fechamento (R$)</label>
+        <input type="text" inputmode="numeric" id="cash_counted" placeholder="0,00"/>
+      </div>
+    </div>
+
+    <div class="form-grid-2" style="margin-bottom:1rem">
+      <div class="input-group">
+        <label for="expenses">Despesas / Sangrias (R$)</label>
+        <input type="text" inputmode="numeric" id="expenses" placeholder="0,00"/>
+        <span class="field-hint">Dinheiro retirado do caixa durante o turno</span>
+      </div>
+    </div>
+
+    <hr class="divider"/>
+
+    <!-- BLOCO 4 — CONCILIAÇÃO DIGITAL -->
+    <div class="form-card-title">
+      <span class="block-number">4</span>
+      Conciliação digital
+    </div>
+    <p class="block-hint">Confira se os valores do sistema batem com as máquinas/apps. Marque ✅ se bater ou ❌ se não bater.</p>
+
+    <div id="reconciliationContainer">
+      <!-- Cartão -->
+      <div class="reconcile-row" id="rec-card">
+        <div class="reconcile-label">💳 Cartão (total)</div>
+        <div class="reconcile-value-display" id="rec-card-display">R$ 0,00</div>
+        <div class="reconcile-buttons">
+          <button class="rec-btn rec-ok"  data-target="card" data-val="ok">✅ Bate</button>
+          <button class="rec-btn rec-err" data-target="card" data-val="err">❌ Não bate</button>
+        </div>
+        <input type="hidden" id="rec_card" value=""/>
+      </div>
+      <!-- iFood -->
+      <div class="reconcile-row" id="rec-ifood">
+        <div class="reconcile-label">🛍️ iFood (app)</div>
+        <div class="reconcile-value-display" id="rec-ifood-display">R$ 0,00</div>
+        <div class="reconcile-buttons">
+          <button class="rec-btn rec-ok"  data-target="ifood" data-val="ok">✅ Bate</button>
+          <button class="rec-btn rec-err" data-target="ifood" data-val="err">❌ Não bate</button>
+        </div>
+        <input type="hidden" id="rec_ifood" value=""/>
+      </div>
+      <!-- Delivery -->
+      <div class="reconcile-row" id="rec-delivery">
+        <div class="reconcile-label">🛵 Delivery (app)</div>
+        <div class="reconcile-value-display" id="rec-delivery-display">R$ 0,00</div>
+        <div class="reconcile-buttons">
+          <button class="rec-btn rec-ok"  data-target="delivery" data-val="ok">✅ Bate</button>
+          <button class="rec-btn rec-err" data-target="delivery" data-val="err">❌ Não bate</button>
+        </div>
+        <input type="hidden" id="rec_delivery" value=""/>
+      </div>
+    </div>
+
+    <hr class="divider"/>
+
+    <!-- BLOCO 5 — AVISO PARA O ADMIN -->
+    <div class="form-card-title">
+      <span class="block-number">5</span>
+      Aviso para o admin
+    </div>
+    <div class="input-group" style="margin-bottom:1.5rem">
+      <label for="note">Deixe um recado (opcional)</label>
+      <textarea id="note" placeholder="Ex: falta troco, problema na maquininha, divergência na conciliação…" rows="3" style="resize:vertical;width:100%;font-family:inherit;font-size:13px;padding:10px 12px;border:1px solid var(--border,#e8e8e4);border-radius:8px;background:var(--bg,#f7f7f5);color:var(--text,#1a1a18);outline:none;line-height:1.5;transition:border-color .15s"></textarea>
+    </div>
+
+    <div class="form-footer">
+      <button class="share-btn" id="shareTelegram" style="display:none">📤 Compartilhar</button>
+      <button class="save-btn" id="saveShift">Salvar turno</button>
+    </div>
+
+  </div>
+
+  <!-- RESPOSTAS DO ADMIN -->
+  <div class="admin-replies-section" id="adminRepliesSection" style="display:none">
+    <div class="admin-replies-title">
+      📬 Respostas do admin
+      <span class="badge" id="adminRepliesBadge" style="margin-left:4px"></span>
+    </div>
+
+    <!-- FILTROS EXPANSÍVEL -->
+    <div class="replies-filter-block" id="repliesFilterBlock">
+      <button type="button" class="replies-filter-toggle" id="repliesFilterToggle">
+        <span class="replies-filter-toggle-label">Filtrar respostas</span>
+        <span class="replies-filter-hint-inline" id="repliesFilterHint">Mostrando as 5 últimas</span>
+        <span class="replies-filter-chevron" id="repliesFilterChevron">▼</span>
+      </button>
+      <div class="replies-filter-body" id="repliesFilterBody" style="display:none">
+        <div class="form-grid-2" style="margin-bottom:0.75rem">
+          <div class="input-group">
+            <label for="repliesDateFrom">De</label>
+            <input type="date" id="repliesDateFrom"/>
+          </div>
+          <div class="input-group">
+            <label for="repliesDateTo">Até</label>
+            <input type="date" id="repliesDateTo"/>
+          </div>
+        </div>
+        <div class="form-grid-2" style="margin-bottom:0.25rem">
+          <div class="input-group">
+            <label for="repliesOperator">Operador</label>
+            <input type="text" id="repliesOperator" placeholder="Nome do operador"/>
+          </div>
+          <div class="input-group">
+            <label for="repliesShift">Turno</label>
+            <select id="repliesShift">
+              <option value="">Todos</option>
+              <option value="Manhã">Manhã</option>
+              <option value="Tarde">Tarde</option>
+            </select>
+          </div>
+        </div>
+        <button type="button" class="replies-filter-clear" id="repliesFilterClear">Limpar filtros</button>
+      </div>
+    </div>
+
+    <div id="adminRepliesList">
+      <p class="admin-replies-empty">Carregando...</p>
+    </div>
+  </div>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script type="module" src="./js/modules/kiosk.js"></script>
+</body>
+</html>
