@@ -49,7 +49,9 @@ Acesso seguro           Login com credenciais · Acesso restrito
 
 <div align="center">
 
-![Kiosys Login]([https://raw.githubusercontent.com/Carolina-wp/kiosys-demo/main/preview.png](https://github.com/Carolina-wp/kiosys-demo/blob/main/Captura%20de%20tela_16-6-2026_20055_kiosys.pages.dev.jpeg))
+![Kiosys Login](https://raw.githubusercontent.com/Carolina-wp/kiosys-demo/main/preview.png)
+
+
 
 </div>
 
@@ -121,6 +123,12 @@ Feito com dedicacao por **Carolina Morais**
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Carolina%20Morais-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/carolina-morais-7913172b3/)
 [![GitHub](https://img.shields.io/badge/GitHub-Carolina--wp-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Carolina-wp)
 
+</div>
+
+<br/>
+
+<div align="center">
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0a1a0f,50:0d2b1a,100:0a1a0f&height=120&section=footer" width="100%">
 </div>
 
 <br/>
