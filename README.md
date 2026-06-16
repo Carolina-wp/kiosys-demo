@@ -49,7 +49,7 @@ Acesso seguro           Login com credenciais · Acesso restrito
 
 <div align="center">
 
-![Kiosys Login](https://raw.githubusercontent.com/Carolina-wp/kiosys-demo/main/preview.png)
+![Kiosys Login]([https://raw.githubusercontent.com/Carolina-wp/kiosys-demo/main/preview.png](https://github.com/Carolina-wp/kiosys-demo/blob/main/Captura%20de%20tela_16-6-2026_20055_kiosys.pages.dev.jpeg))
 
 </div>
 
